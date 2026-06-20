@@ -1,0 +1,270 @@
+{
+  "name": "Cority AI - Lead Gen & Data Enrichment Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "trigger-lead-gen",
+        "options": {}
+      },
+      "id": "node-webhook-trigger",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [100, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.context.dev/v1/search",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.body.prompt }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-context-search",
+      "name": "Context.dev Search API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [320, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "credential-context-dev",
+          "name": "Context.dev API Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "custom",
+        "systemPrompt": "You are a Company Discovery Agent. Parse the web documents provided and extract a list of companies matching the user query. Output a structured JSON array of accounts containing name, website, and employee size.",
+        "text": "Query: {{ $node[\"Webhook Trigger\"].json.body.prompt }}\nWeb Intelligence: {{ $json.results }}",
+        "options": {
+          "responseFormat": "json"
+        }
+      },
+      "id": "node-ai-company-discovery",
+      "name": "Company Discovery Agent",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [540, 300]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "companies",
+        "options": {}
+      },
+      "id": "node-split-companies",
+      "name": "Split Accounts Loop",
+      "type": "n8n-nodes-base.itemLists",
+      "typeVersion": 1,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.context.dev/v1/search",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "=Find executive contacts (CEO, VP Sales, COO) for company {{ $json.name }} website {{ $json.website }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "node-context-contact-search",
+      "name": "Contact Discovery Search",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [980, 200]
+    },
+    {
+      "parameters": {
+        "systemPrompt": "You are a Contact Extraction Agent. Extract executive names, emails, and job titles from the text. Return structured JSON matching B2B lead schemas.",
+        "text": "Company: {{ $node[\"Split Accounts Loop\"].json.name }}\nContext.dev Results: {{ $json.results }}",
+        "options": {
+          "responseFormat": "json"
+        }
+      },
+      "id": "node-ai-contact-extractor",
+      "name": "Contact Discovery Agent",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [1200, 200]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "mergeByPosition",
+        "options": {}
+      },
+      "id": "node-merge-records",
+      "name": "Merge Agent Outputs",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2,
+      "position": [1420, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.lead_score }}",
+              "operation": "larger",
+              "value2": 80
+            }
+          ]
+        }
+      },
+      "id": "node-filter-high-intent",
+      "name": "Lead Score Filter",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1640, 300]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "company": "={{ $json.company_name }}",
+        "lastName": "={{ $json.last_name }}",
+        "email": "={{ $json.email }}",
+        "options": {
+          "fields": [
+            "Company",
+            "LastName",
+            "Email",
+            "Title",
+            "Phone",
+            "Website"
+          ]
+        }
+      },
+      "id": "node-salesforce-sync",
+      "name": "Salesforce Lead Upload",
+      "type": "n8n-nodes-base.salesforce",
+      "typeVersion": 1,
+      "position": [1880, 200]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "sheetId": "sheet-lead-logs",
+        "range": "A:H",
+        "options": {}
+      },
+      "id": "node-google-sheets-export",
+      "name": "Backup Export Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [1880, 400]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Context.dev Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Context.dev Search API": {
+      "main": [
+        [
+          {
+            "node": "Company Discovery Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Company Discovery Agent": {
+      "main": [
+        [
+          {
+            "node": "Split Accounts Loop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Accounts Loop": {
+      "main": [
+        [
+          {
+            "node": "Contact Discovery Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Discovery Search": {
+      "main": [
+        [
+          {
+            "node": "Contact Discovery Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contact Discovery Agent": {
+      "main": [
+        [
+          {
+            "node": "Merge Agent Outputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Agent Outputs": {
+      "main": [
+        [
+          {
+            "node": "Lead Score Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Score Filter": {
+      "main": [
+        [
+          {
+            "node": "Salesforce Lead Upload",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Backup Export Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,590 @@
+{
+  "organizations": [
+    {
+      "id": "org-1",
+      "name": "Cority Enterprises"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-1",
+      "email": "vijay@cority.com",
+      "name": "Vijay Kumar",
+      "organization_id": "org-1"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "name": "North American Growth Campaigns",
+      "organization_id": "org-1"
+    }
+  ],
+  "research_jobs": [
+    {
+      "id": "job-1",
+      "project_id": "proj-1",
+      "prompt": "Find 200 manufacturing companies in Ontario with more than 500 employees that recently expanded operations.",
+      "status": "completed",
+      "progress": 100,
+      "total_companies_found": 3,
+      "total_contacts_found": 3,
+      "created_at": "2026-06-17T02:05:16.547Z",
+      "updated_at": "2026-06-17T02:35:16.548Z"
+    },
+    {
+      "id": "job-2",
+      "project_id": "proj-1",
+      "prompt": "Find cybersecurity companies in North America using ServiceNow and hiring GTM roles.",
+      "status": "completed",
+      "progress": 100,
+      "total_companies_found": 2,
+      "total_contacts_found": 2,
+      "created_at": "2026-06-17T14:05:16.548Z",
+      "updated_at": "2026-06-17T14:35:16.548Z"
+    },
+    {
+      "id": "job-3",
+      "project_id": "proj-1",
+      "prompt": "Find hospitals using Epic Systems that may need AI transformation consulting.",
+      "status": "running",
+      "progress": 58,
+      "total_companies_found": 1,
+      "total_contacts_found": 1,
+      "created_at": "2026-06-18T01:55:16.548Z",
+      "updated_at": "2026-06-18T02:05:16.548Z"
+    },
+    {
+      "id": "job-uaw0omnvd",
+      "project_id": "proj-1",
+      "prompt": "Find cybersecurity companies in North America using ServiceNow and hiring GTM roles.",
+      "status": "completed",
+      "progress": 100,
+      "total_companies_found": 2,
+      "total_contacts_found": 2,
+      "created_at": "2026-06-18T02:05:16.583Z",
+      "updated_at": "2026-06-18T02:05:29.419Z"
+    }
+  ],
+  "companies": [
+    {
+      "id": "comp-101",
+      "job_id": "job-1",
+      "company_name": "Ontario Metal Stamping Corp",
+      "website": "ontariometalstamp.com",
+      "industry": "Manufacturing & Industrial",
+      "employee_count": 850,
+      "revenue": "$120M",
+      "headquarters": "Hamilton, ON, Canada",
+      "funding": "Bootstrapped",
+      "technologies": [
+        "Plex Cloud ERP",
+        "Autodesk",
+        "SAP ERP"
+      ],
+      "growth_signals": [
+        "Opened new 50,000 sq ft facility in Windsor",
+        "Increased production capacity by 20%"
+      ],
+      "hiring_signals": [
+        "Hiring Director of Manufacturing Operations",
+        "Hiring Quality Assurance Specialist"
+      ],
+      "lead_score": 92,
+      "created_at": "2026-06-17T02:05:16.548Z"
+    },
+    {
+      "id": "comp-102",
+      "job_id": "job-1",
+      "company_name": "Maple Leaf Automotive Ltd",
+      "website": "mapleleafauto.ca",
+      "industry": "Automotive Manufacturing",
+      "employee_count": 1200,
+      "revenue": "$340M",
+      "headquarters": "Oshawa, ON, Canada",
+      "funding": "Public (TSE: MLA)",
+      "technologies": [
+        "Siemens PLM",
+        "Salesforce CRM",
+        "Oracle Cloud ERP"
+      ],
+      "growth_signals": [
+        "Secured $20M Ontario provincial government expansion grant",
+        "Acquired Windsor Die Casting"
+      ],
+      "hiring_signals": [
+        "Hiring 45 CNC Machine Operators",
+        "Hiring Lead Robotics Engineer"
+      ],
+      "lead_score": 88,
+      "created_at": "2026-06-17T02:05:16.548Z"
+    },
+    {
+      "id": "comp-103",
+      "job_id": "job-1",
+      "company_name": "Laurentian Forest Products",
+      "website": "laurentianforest.ca",
+      "industry": "Paper & Wood Products",
+      "employee_count": 620,
+      "revenue": "$95M",
+      "headquarters": "Thunder Bay, ON, Canada",
+      "funding": "Private Equity (Brookfield)",
+      "technologies": [
+        "Microsoft Dynamics 365",
+        "Trimble Forestry",
+        "HubSpot"
+      ],
+      "growth_signals": [
+        "Expanding bio-plastics plant in Thunder Bay",
+        "Signed export agreement with EU distributor"
+      ],
+      "hiring_signals": [
+        "Hiring Environmental Compliance Manager"
+      ],
+      "lead_score": 79,
+      "created_at": "2026-06-17T02:05:16.548Z"
+    },
+    {
+      "id": "comp-201",
+      "job_id": "job-2",
+      "company_name": "SentinelGuard AI",
+      "website": "sentinelguard.ai",
+      "industry": "Cybersecurity SaaS",
+      "employee_count": 240,
+      "revenue": "$35M",
+      "headquarters": "Boston, MA, USA",
+      "funding": "$45M Series B",
+      "technologies": [
+        "ServiceNow SecOps",
+        "AWS Cloud Security",
+        "Okta",
+        "HubSpot"
+      ],
+      "growth_signals": [
+        "Launched new endpoint detection response module",
+        "Partnership signed with CrowdStrike"
+      ],
+      "hiring_signals": [
+        "Hiring VP of North American Sales",
+        "Hiring Enterprise Account Executive"
+      ],
+      "lead_score": 95,
+      "created_at": "2026-06-17T14:05:16.548Z"
+    },
+    {
+      "id": "comp-202",
+      "job_id": "job-2",
+      "company_name": "ShieldLink Cyber",
+      "website": "shieldlinkcyber.com",
+      "industry": "Managed Security Services (MSSP)",
+      "employee_count": 410,
+      "revenue": "$80M",
+      "headquarters": "Toronto, ON, Canada",
+      "funding": "Private Equity (Thoma Bravo)",
+      "technologies": [
+        "ServiceNow ITOM",
+        "Splunk Enterprise",
+        "Microsoft Sentinel"
+      ],
+      "growth_signals": [
+        "Merged with CyberSec Partners Canada",
+        "Established new security operations center (SOC) in Texas"
+      ],
+      "hiring_signals": [
+        "Hiring Director of GTM Strategy",
+        "Hiring 3 Business Development Reps"
+      ],
+      "lead_score": 87,
+      "created_at": "2026-06-17T14:05:16.548Z"
+    },
+    {
+      "id": "comp-301",
+      "job_id": "job-3",
+      "company_name": "Mercy Valley Health System",
+      "website": "mercyvalleyhealth.org",
+      "industry": "Hospital & Healthcare",
+      "employee_count": 5500,
+      "revenue": "$1.2B",
+      "headquarters": "Cleveland, OH, USA",
+      "funding": "Non-profit",
+      "technologies": [
+        "Epic Systems EHR",
+        "MyChart",
+        "Workday ERP",
+        "ServiceNow ITSM"
+      ],
+      "growth_signals": [
+        "Breaking ground on $80M new outpatient wing",
+        "Announced research partnership with Case Western"
+      ],
+      "hiring_signals": [
+        "Hiring VP of Digital Health Innovation",
+        "Hiring Healthcare Data Architect"
+      ],
+      "lead_score": 94,
+      "created_at": "2026-06-18T01:55:16.548Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "company_name": "SentinelGuard AI",
+      "website": "sentinelguardai.com",
+      "industry": "Cybersecurity SaaS",
+      "employee_count": 450,
+      "revenue": "$50M",
+      "headquarters": "Boston, MA",
+      "funding": "$25M Series B",
+      "technologies": [
+        "ServiceNow SecOps",
+        "Okta",
+        "CrowdStrike",
+        "GraphQL",
+        "Next.js",
+        "Framer Motion",
+        "Tailwind CSS"
+      ],
+      "growth_signals": [
+        "Expanding operations",
+        "Increasing hiring volume",
+        "Data enriched via manual sync"
+      ],
+      "hiring_signals": [
+        "Hiring for key expansion roles"
+      ],
+      "lead_score": 85,
+      "id": "comp-0w25hvnan",
+      "created_at": "2026-06-18T02:05:21.345Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "company_name": "ShieldLink Cyber",
+      "website": "shieldlinkcyber.com",
+      "industry": "Cybersecurity SaaS",
+      "employee_count": 650,
+      "revenue": "$80M",
+      "headquarters": "Toronto, ON",
+      "funding": "$25M Series B",
+      "technologies": [
+        "ServiceNow SecOps",
+        "Okta",
+        "CrowdStrike"
+      ],
+      "growth_signals": [
+        "Expanding operations",
+        "Increasing hiring volume"
+      ],
+      "hiring_signals": [
+        "Hiring for key expansion roles"
+      ],
+      "lead_score": 85,
+      "id": "comp-qho6j7pg9",
+      "created_at": "2026-06-18T02:05:21.346Z"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "cont-101",
+      "company_id": "comp-101",
+      "first_name": "Robert",
+      "last_name": "McIntyre",
+      "job_title": "Director of Manufacturing Operations",
+      "department": "Operations",
+      "linkedin": "linkedin.com/in/robert-mcintyre-hamilton",
+      "email": "r.mcintyre@ontariometalstamp.com",
+      "phone": "+1 (905) 555-0143",
+      "seniority": "Director",
+      "decision_maker_score": 85,
+      "created_at": "2026-06-17T02:05:16.548Z"
+    },
+    {
+      "id": "cont-102",
+      "company_id": "comp-101",
+      "first_name": "Brenda",
+      "last_name": "Chau",
+      "job_title": "Chief Operating Officer",
+      "department": "Operations",
+      "linkedin": "linkedin.com/in/brendachau-coo",
+      "email": "b.chau@ontariometalstamp.com",
+      "phone": "+1 (905) 555-0188",
+      "seniority": "C-Level",
+      "decision_maker_score": 98,
+      "created_at": "2026-06-17T02:05:16.548Z"
+    },
+    {
+      "id": "cont-103",
+      "company_id": "comp-102",
+      "first_name": "Jean-Marc",
+      "last_name": "Levesque",
+      "job_title": "VP of Procurement & Supply Chain",
+      "department": "Procurement",
+      "linkedin": "linkedin.com/in/jm-levesque-auto",
+      "email": "jm.levesque@mapleleafauto.ca",
+      "phone": "+1 (905) 555-2980",
+      "seniority": "VP",
+      "decision_maker_score": 90,
+      "created_at": "2026-06-17T02:05:16.548Z"
+    },
+    {
+      "id": "cont-201",
+      "company_id": "comp-201",
+      "first_name": "Sarah",
+      "last_name": "Jenkins",
+      "job_title": "Chief Revenue Officer",
+      "department": "Sales",
+      "linkedin": "linkedin.com/in/sarah-jenkins-salessec",
+      "email": "sjenkins@sentinelguard.ai",
+      "phone": "+1 (617) 555-0911",
+      "seniority": "C-Level",
+      "decision_maker_score": 99,
+      "created_at": "2026-06-17T14:05:16.548Z"
+    },
+    {
+      "id": "cont-202",
+      "company_id": "comp-202",
+      "first_name": "David",
+      "last_name": "Oster",
+      "job_title": "Director of Growth Marketing",
+      "department": "Marketing",
+      "linkedin": "linkedin.com/in/david-oster-shield",
+      "email": "doster@shieldlinkcyber.com",
+      "phone": "+1 (416) 555-7731",
+      "seniority": "Director",
+      "decision_maker_score": 75,
+      "created_at": "2026-06-17T14:05:16.548Z"
+    },
+    {
+      "id": "cont-301",
+      "company_id": "comp-301",
+      "first_name": "Elena",
+      "last_name": "Rostova",
+      "job_title": "VP of Digital Health Innovations",
+      "department": "Information Technology",
+      "linkedin": "linkedin.com/in/elena-rostova-digitalhealth",
+      "email": "erostova@mercyvalleyhealth.org",
+      "phone": "+1 (216) 555-8822",
+      "seniority": "VP",
+      "decision_maker_score": 95,
+      "created_at": "2026-06-18T01:55:16.548Z"
+    },
+    {
+      "company_id": "comp-0w25hvnan",
+      "first_name": "Sarah",
+      "last_name": "Jenkins",
+      "job_title": "Chief Revenue Officer",
+      "department": "Sales",
+      "linkedin": "linkedin.com/in/sarah-jenkins",
+      "email": "s.jenkins@sentinelguardai.com",
+      "phone": "+1 (800) 555-0100",
+      "seniority": "C-Level",
+      "decision_maker_score": 95,
+      "id": "cont-1d25nho2t",
+      "created_at": "2026-06-18T02:05:23.860Z"
+    },
+    {
+      "company_id": "comp-qho6j7pg9",
+      "first_name": "Sarah",
+      "last_name": "Jenkins",
+      "job_title": "Chief Revenue Officer",
+      "department": "Sales",
+      "linkedin": "linkedin.com/in/sarah-jenkins",
+      "email": "s.jenkins@shieldlinkcyber.com",
+      "phone": "+1 (800) 555-0100",
+      "seniority": "C-Level",
+      "decision_maker_score": 95,
+      "id": "cont-m0hkfn4fp",
+      "created_at": "2026-06-18T02:05:23.861Z"
+    }
+  ],
+  "agent_runs": [
+    {
+      "id": "run-101",
+      "job_id": "job-1",
+      "agent_name": "research_agent",
+      "status": "completed",
+      "logs": "Querying Context.dev for Ontario manufacturers...\nReceived 45 sources.\nAnalyzing expansion signals...\nIdentified 3 companies with major expansion actions.",
+      "started_at": "2026-06-17T02:05:16.548Z",
+      "completed_at": "2026-06-17T02:11:16.548Z"
+    },
+    {
+      "id": "run-102",
+      "job_id": "job-1",
+      "agent_name": "company_discovery",
+      "status": "completed",
+      "logs": "Filtering target companies by employee size > 500...\nFound 12 matching accounts.\nExtracted websites and metadata.",
+      "started_at": "2026-06-17T02:11:16.548Z",
+      "completed_at": "2026-06-17T02:17:16.548Z"
+    },
+    {
+      "id": "run-103",
+      "job_id": "job-1",
+      "agent_name": "contact_discovery",
+      "status": "completed",
+      "logs": "Identifying decision makers (COOs, Operations Directors, Supply Chain VPs)...\nDiscovered 24 key leadership contacts with emails and linkedin URLs.",
+      "started_at": "2026-06-17T02:17:16.548Z",
+      "completed_at": "2026-06-17T02:23:16.548Z"
+    },
+    {
+      "id": "run-104",
+      "job_id": "job-1",
+      "agent_name": "data_enrichment",
+      "status": "completed",
+      "logs": "Validating email formats and phone numbers.\nStandardizing locations and revenue values.",
+      "started_at": "2026-06-17T02:23:16.548Z",
+      "completed_at": "2026-06-17T02:29:16.548Z"
+    },
+    {
+      "id": "run-105",
+      "job_id": "job-1",
+      "agent_name": "lead_scoring",
+      "status": "completed",
+      "logs": "Calculating fit score based on employee counts, region, and expansion signals.\nWeighted scoring completed.",
+      "started_at": "2026-06-17T02:29:16.548Z",
+      "completed_at": "2026-06-17T02:35:16.548Z"
+    },
+    {
+      "id": "run-106",
+      "job_id": "job-1",
+      "agent_name": "crm_mapping",
+      "status": "completed",
+      "logs": "Formatting output for Salesforce Account and Contact schemas.",
+      "started_at": "2026-06-17T02:35:16.548Z",
+      "completed_at": "2026-06-17T02:35:16.548Z"
+    },
+    {
+      "id": "run-107",
+      "job_id": "job-1",
+      "agent_name": "export_agent",
+      "status": "completed",
+      "logs": "Generated CSV & Excel worksheets.",
+      "started_at": "2026-06-17T02:35:16.548Z",
+      "completed_at": "2026-06-17T02:35:16.548Z"
+    },
+    {
+      "id": "run-301",
+      "job_id": "job-3",
+      "agent_name": "research_agent",
+      "status": "completed",
+      "logs": "Searching Context.dev for hospital networks using Epic EHR Systems...\nRetrieved 150 matching web resources.\nExtracting metadata for digital transformation projects...",
+      "started_at": "2026-06-18T01:55:16.548Z",
+      "completed_at": "2026-06-18T01:56:56.548Z"
+    },
+    {
+      "id": "run-302",
+      "job_id": "job-3",
+      "agent_name": "company_discovery",
+      "status": "completed",
+      "logs": "Discovered 5 primary hospital networks using Epic...\nExtracted domains: mercyvalleyhealth.org, etc.",
+      "started_at": "2026-06-18T01:56:56.548Z",
+      "completed_at": "2026-06-18T01:58:36.548Z"
+    },
+    {
+      "id": "run-303",
+      "job_id": "job-3",
+      "agent_name": "contact_discovery",
+      "status": "running",
+      "logs": "Identifying healthcare tech leaders (Chief Medical Info Officers, VP IT, Chief Digital Officers)...\nFound 10 profiles. Lookup emails...",
+      "started_at": "2026-06-18T01:58:36.548Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "agent_name": "research_agent",
+      "status": "completed",
+      "logs": "Context.dev search completed successfully.\nFetched 2 high-relevance web documents.\nExtracted entities: {\"companies\":[\"SentinelGuard AI\",\"ShieldLink Cyber\"],\"technologies\":[\"ServiceNow SecOps\",\"ServiceNow ITOM\",\"AWS\",\"Splunk\"],\"locations\":[\"Boston, MA\",\"Toronto, ON\"]}",
+      "id": "run-0x4q4vq4r",
+      "started_at": "2026-06-18T02:05:16.584Z",
+      "completed_at": "2026-06-18T02:05:18.832Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "agent_name": "company_discovery",
+      "status": "completed",
+      "logs": "Company Discovery Agent completed execution.\nDiscovered 2 qualified accounts fitting the ICP.",
+      "id": "run-g77qffs7o",
+      "started_at": "2026-06-18T02:05:16.585Z",
+      "completed_at": "2026-06-18T02:05:21.350Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "agent_name": "contact_discovery",
+      "status": "completed",
+      "logs": "Contact Discovery Agent execution completed.\nDiscovered 2 key contacts at target companies.",
+      "id": "run-l7ms796ws",
+      "started_at": "2026-06-18T02:05:16.586Z",
+      "completed_at": "2026-06-18T02:05:23.862Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "agent_name": "data_enrichment",
+      "status": "completed",
+      "logs": "Data Enrichment Agent completed.\nAll emails validated (100% deliverable). Phone numbers verified.\nEnriched account profiles with technology stack markers.",
+      "id": "run-v44acqzez",
+      "started_at": "2026-06-18T02:05:16.587Z",
+      "completed_at": "2026-06-18T02:05:25.878Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "agent_name": "lead_scoring",
+      "status": "completed",
+      "logs": "Lead Scoring Agent completed.\nOpportunities graded. Highlight: SentinelGuard AI scored 80/100.",
+      "id": "run-qp9hhybao",
+      "started_at": "2026-06-18T02:05:16.588Z",
+      "completed_at": "2026-06-18T02:05:27.397Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "agent_name": "crm_mapping",
+      "status": "completed",
+      "logs": "CRM Mapping Agent completed.\nSchema conversion done. Ready for Salesforce sync.",
+      "id": "run-0yqdneb4s",
+      "started_at": "2026-06-18T02:05:16.589Z",
+      "completed_at": "2026-06-18T02:05:28.410Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "agent_name": "export_agent",
+      "status": "completed",
+      "logs": "Export Agent completed.\nCSV and Excel exports generated in the Export Center.",
+      "id": "run-jehh1a34h",
+      "started_at": "2026-06-18T02:05:16.591Z",
+      "completed_at": "2026-06-18T02:05:29.418Z"
+    }
+  ],
+  "exports": [
+    {
+      "id": "exp-1",
+      "job_id": "job-1",
+      "format": "csv",
+      "file_url": "/exports/job_1_leads.csv",
+      "created_at": "2026-06-17T02:35:16.548Z"
+    },
+    {
+      "id": "exp-2",
+      "job_id": "job-1",
+      "format": "excel",
+      "file_url": "/exports/job_1_leads.xlsx",
+      "created_at": "2026-06-17T02:35:16.548Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "format": "csv",
+      "file_url": "/exports/export_job-uaw0omnvd.csv",
+      "id": "exp-jlrv7it8z",
+      "created_at": "2026-06-18T02:05:31.053Z"
+    }
+  ],
+  "salesforce_sync_logs": [
+    {
+      "id": "sf-1",
+      "job_id": "job-1",
+      "synced_records_count": 24,
+      "status": "success",
+      "created_at": "2026-06-17T03:05:16.548Z"
+    },
+    {
+      "job_id": "job-uaw0omnvd",
+      "synced_records_count": 2,
+      "status": "success",
+      "id": "sf-ebsnorxjp",
+      "created_at": "2026-06-18T02:05:32.717Z"
+    }
+  ]
+}
